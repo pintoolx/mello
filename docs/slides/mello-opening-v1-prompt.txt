@@ -1,0 +1,29 @@
+Generation: built-in image_gen. Output: one PNG slide, not an editable PowerPoint deck.
+Source: user-provided opening transcript.
+
+Use case: productivity-visual.
+Create ONE finished 16:9 landscape opening presentation slide as a high-resolution PNG for Mello, to support a live spoken hackathon introduction. It must look like a thoughtful Taiwanese enterprise software founder presentation, not an AI-generated crypto ad. Traditional Chinese text must be impeccable.
+Source talk track, context only, do NOT print all this paragraph: "x402 技術越來越完整，但企業還是沒有入口，因為它解決了付款的程序，卻進不了現有的採購流程。Mello 就是為了讓企業的 AI Agent 可以只選擇驗證過的供應商，從找標的到產出發票、對帳都更方便。"
+One core message: payment is only one part of enterprise procurement; Mello provides the procurement entry and orchestration, including verified suppliers.
+
+Visual direction: a flat editorial corporate-document composition, opaque warm off-white #F7F6F0 background, deep navy #203443 type, restrained dark forest green #42664E accents, hairline rules. Crisp, very legible large modern Traditional Chinese typography. No gradients, no neon, no shadows, no stock photos, no illustrations, no icons, no invented logo, no 3D, no dashboard cards, no numbering. Plenty of space but use the middle third meaningfully. Equal generous side margins.
+
+Exact visible content and hierarchy:
+Small text wordmark "Mello" in upper left.
+Main headline in two lines, very large, left aligned:
+"x402 解決付款。"
+"企業需要的是完整採購。"
+Make second line bold navy; first line slightly lighter but high-contrast. This should occupy upper third without filling the entire slide.
+
+Middle-lower area: one horizontal procurement flow with FOUR text stations on a thin horizontal connecting line. Left to right, exact:
+"尋找服務" → "驗證供應商" → "付款" → "發票與對帳"
+Stations are large text labels, not card grids. The verified supplier station has a modest dark green emphasis (text color or simple underline), no badge. Put a small bracket under ONLY the "付款" station labeled "x402", clearly limited to the payment step.
+Draw ONE long minimal bracket ABOVE the entire four-station flow, spanning ALL stations, labeled "Mello｜企業 Agent 採購入口", with the Mello name in dark green. Ensure the bracket and its label have plenty of clearance, do not overlap headline. It is visually unmistakable that Mello spans the procurement process and x402 handles the payment segment.
+
+Below flow, one readable concise sentence:
+"只選驗證過的供應商，串起需求、付款與帳務。"
+
+Very small unobtrusive but legible footer at bottom left:
+"產品定位示意｜本次展示：測試網付款／模擬發票"
+
+Layout scale: ~1920x1080 or higher, all content safe inside 80px margins. Everything fits on ONE slide. The complete flow must have unambiguous left-to-right arrowheads, exactly four labels and no extra boxes. No additional English subtitles or technical components like CDP, Bazaar, chains, APIs. This slide explains the opening story, NOT the architecture.

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1f3a56"/>
+    </marker>
+    <style>
+      .t    { font-family: "Noto Sans CJK TC", "Noto Sans TC", sans-serif; }
+      .h1   { font-size: 54px; font-weight: 700; fill: #111111; }
+      .h2   { font-size: 28px; fill: #5a6b74; }
+      .step { font-size: 38px; font-weight: 700; fill: #111111; }
+      .cap  { font-size: 24px; fill: #5a6b74; }
+      .box  { fill: #ffffff; stroke: #1f3a56; stroke-width: 2.5; }
+      .link { stroke: #1f3a56; stroke-width: 2.5; fill: none; }
+      .tick { stroke: #9aa8ae; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <text class="t h1" x="80" y="112">Mello｜採購流程</text>
+  <text class="t h2" x="80" y="164">x402 解決付款那一段，Mello 讓它進得了整條採購流程</text>
+
+  <!-- 五個步驟 -->
+  <rect class="box" x="80"   y="270" width="300" height="150"/>
+  <text class="t step" x="110" y="338">需求</text>
+  <text class="t cap"  x="110" y="382">要發票、要認證</text>
+
+  <rect class="box" x="440"  y="270" width="300" height="150"/>
+  <text class="t step" x="470" y="338">選供應商</text>
+  <text class="t cap"  x="470" y="382">比價與資格</text>
+
+  <rect class="box" x="800"  y="270" width="300" height="150"/>
+  <text class="t step" x="830" y="338">付款</text>
+  <text class="t cap"  x="830" y="382">跨境、小額、按次</text>
+
+  <rect class="box" x="1160" y="270" width="300" height="150"/>
+  <text class="t step" x="1190" y="338">發票</text>
+  <text class="t cap"  x="1190" y="382">統編、台幣金額</text>
+
+  <rect class="box" x="1520" y="270" width="300" height="150"/>
+  <text class="t step" x="1550" y="338">對帳</text>
+  <text class="t cap"  x="1550" y="382">入帳與稽核</text>
+
+  <line class="link" x1="380"  y1="345" x2="432"  y2="345" marker-end="url(#a)"/>
+  <line class="link" x1="740"  y1="345" x2="792"  y2="345" marker-end="url(#a)"/>
+  <line class="link" x1="1100" y1="345" x2="1152" y2="345" marker-end="url(#a)"/>
+  <line class="link" x1="1460" y1="345" x2="1512" y2="345" marker-end="url(#a)"/>
+
+  <!-- x402 只涵蓋付款一格 -->
+  <line class="tick" x1="950" y1="420" x2="950" y2="500"/>
+  <rect x="800" y="500" width="300" height="110" fill="#ffffff" stroke="#9aa8ae" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text class="t" x="830" y="552" style="font-size:32px;font-weight:700;fill:#4a5a63">x402</text>
+  <text class="t cap" x="830" y="588">涵蓋範圍到付款為止</text>
+
+  <!-- Mello 涵蓋整條 -->
+  <line class="tick" x1="230"  y1="420" x2="230"  y2="700"/>
+  <line class="tick" x1="1670" y1="420" x2="1670" y2="700"/>
+  <rect x="80" y="700" width="1740" height="200" fill="#111111"/>
+  <rect x="80" y="700" width="1740" height="12" fill="#42f658"/>
+  <text class="t" x="122" y="782" style="font-size:38px;font-weight:700;fill:#ffffff">Mello</text>
+  <text class="t" x="122" y="846" style="font-size:29px;fill:#d6ded9">供應商驗證　·　企業政策與額度　·　ERC-3009 授權憑證　·　統編發票　·　三方對帳與稽核</text>
+
+  <text class="t cap" x="80" y="985" style="font-size:22px">本次展示使用模擬結算與測試發票，未向財政部開立有效憑證。</text>
+</svg>

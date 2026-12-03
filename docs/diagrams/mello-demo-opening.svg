@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1f3a56"/>
+    </marker>
+    <style>
+      .t { font-family: "Noto Sans CJK TC", "Noto Sans TC", sans-serif; fill: #111111; }
+      .step { font-size: 40px; font-weight: 700; }
+      .sub  { font-size: 26px; font-weight: 400; fill: #5a6b74; }
+      .num  { font-size: 22px; font-weight: 700; fill: #93a3ab; letter-spacing: 2px; }
+      .box  { fill: #ffffff; stroke: #1f3a56; stroke-width: 2.5; }
+      .hero { fill: #111111; stroke: #111111; stroke-width: 2.5; }
+      .link { stroke: #1f3a56; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <text class="t" x="80" y="112" style="font-size:52px;font-weight:700">Mello</text>
+  <text class="t sub" x="80" y="158">企業 Agent 採購，先驗證賣方，再放行付款</text>
+
+  <!-- 1 -->
+  <rect class="box" x="80" y="380" width="270" height="230"/>
+  <text class="t num" x="110" y="428">01</text>
+  <text class="t step" x="110" y="492">企業需求</text>
+  <text class="t sub" x="110" y="536">要開統編發票</text>
+  <text class="t sub" x="110" y="572">供應商須經認證</text>
+
+  <!-- 2 -->
+  <rect class="box" x="420" y="380" width="270" height="230"/>
+  <text class="t num" x="450" y="428">02</text>
+  <text class="t step" x="450" y="492">採購 Agent</text>
+  <text class="t sub" x="450" y="536">解析需求</text>
+  <text class="t sub" x="450" y="572">搜尋可用服務</text>
+
+  <!-- 3 highlight -->
+  <rect class="hero" x="760" y="380" width="270" height="230"/>
+  <rect x="760" y="380" width="270" height="10" fill="#42f658"/>
+  <text class="t num" x="790" y="432" fill="#7f8f88">03</text>
+  <text class="t step" x="790" y="496" fill="#ffffff">賣方驗證</text>
+  <text class="t sub" x="790" y="540" fill="#c9d4ce">Mello Registry</text>
+  <text class="t sub" x="790" y="576" fill="#c9d4ce">未認證即擋下</text>
+
+  <!-- 4 -->
+  <rect class="box" x="1100" y="380" width="270" height="230"/>
+  <text class="t num" x="1130" y="428">04</text>
+  <text class="t step" x="1130" y="492">x402 付款</text>
+  <text class="t sub" x="1130" y="536">ERC-3009 授權</text>
+  <text class="t sub" x="1130" y="572">Base Sepolia 結算</text>
+
+  <!-- 5 -->
+  <rect class="box" x="1440" y="380" width="270" height="230"/>
+  <text class="t num" x="1470" y="428">05</text>
+  <text class="t step" x="1470" y="492">交付與發票</text>
+  <text class="t sub" x="1470" y="536">服務報告</text>
+  <text class="t sub" x="1470" y="572">統編發票</text>
+
+  <!-- arrows between 1..5 -->
+  <line class="link" x1="350" y1="495" x2="412" y2="495" marker-end="url(#arrow)"/>
+  <line class="link" x1="690" y1="495" x2="752" y2="495" marker-end="url(#arrow)"/>
+  <line class="link" x1="1030" y1="495" x2="1092" y2="495" marker-end="url(#arrow)"/>
+  <line class="link" x1="1370" y1="495" x2="1432" y2="495" marker-end="url(#arrow)"/>
+
+  <!-- 6 spans the width below -->
+  <rect class="box" x="80" y="740" width="1630" height="150"/>
+  <text class="t num" x="110" y="788">06</text>
+  <text class="t step" x="110" y="848">對帳與稽核紀錄</text>
+  <text class="t sub" x="470" y="848">付款、交付、發票三份獨立證據核對一致，全程留存</text>
+
+  <!-- 5 down to 6 -->
+  <path class="link" d="M 1575 610 L 1575 675 L 895 675 L 895 732" marker-end="url(#arrow)"/>
+
+  <text class="t sub" x="80" y="960" style="font-size:22px">本次展示使用模擬結算與測試發票，未向財政部開立有效憑證。</text>
+</svg>

@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { DocumentDiagram } from "../components/document-diagram";
+import procurementFlow from "../../public/diagrams/mello-procurement-flow.png";
+import systemArchitecture from "../../public/diagrams/mello-system-architecture.png";
 
 export type Document = {
   slug: string;
@@ -108,6 +111,32 @@ export const documents: Document[] = [
     title: "採購操作",
     description: "從建立需求到查看憑證，每一筆申請都保留獨立案件編號。",
     sections: [
+      {
+        id: "procurement-flow",
+        title: "採購流程圖",
+        content: (
+          <>
+            <DocumentDiagram
+              image={procurementFlow}
+              source="/diagrams/mello-procurement-flow.png"
+              title="採購流程圖"
+              alt="企業需求經 Procurement Agent 解析，由 Bazaar 發現服務、Mello Registry 人工範圍認證及企業政策檢查。拒絕時不付款，超過門檻先核准；允許後由 x402 Buyer 直接呼叫 Seller，透過 CDP Facilitator 在 Base Sepolia 結算 Test USDC。交付 Demo 報告、建立 Mock 發票，三方對帳後保留稽核證據。"
+              caption="完整採購設計，含政策分支、測試結算與對帳；點圖可放大查看。"
+            />
+            <p>
+              以青葉電子採購晨光貿易信用報告為例：要求發票時，GlobalData 的
+              0.04 USDC 報價因無發票被拒絕；TaiwanRisk 的 0.05 USDC
+              報價須通過認證與政策，且低於 0.08 USDC 核准門檻，才可自動付款。
+              超過門檻先取得人工核准，再重新檢查付款條件。
+            </p>
+            <p>
+              圖中 Bazaar 完整採購路徑為設計流程。依目前部署紀錄，兩家服務已收錄於
+              Bazaar，但仍待服務認證與採購模式切換；Agent 使用固定解析，信用報告與發票均為
+              Demo，並非正式統一發票。
+            </p>
+          </>
+        ),
+      },
       {
         id: "create",
         title: "建立採購申請",
@@ -374,15 +403,13 @@ export const documents: Document[] = [
         title: "執行元件",
         content: (
           <>
-            <div className="doc-flow" aria-label="採購資料流">
-              <span>採購工作區</span>
-              <b>↓</b>
-              <span>Core API · 政策與持久化工作</span>
-              <b>↓</b>
-              <span>Seller · x402 · Invoice Adapter</span>
-              <b>↓</b>
-              <span>PostgreSQL · 採購與稽核證據</span>
-            </div>
+            <DocumentDiagram
+              image={systemArchitecture}
+              source="/diagrams/mello-system-architecture.png"
+              title="系統架構圖"
+              alt="主系統介面連接 Mello Core API；內含 Procurement Agent、Discovery／Registry、政策與付款控制、x402 Buyer、Mock Invoice Adapter、對帳及存證，資料保存於 PostgreSQL。外部 CDP Bazaar 只提供服務發現；Seller 透過 CDP Facilitator 結算 Base Sepolia 的 Test USDC。Mello 另將授權與結果摘要寫入 MelloAuditRegistry。"
+              caption="Mello、外部服務與測試鏈的責任邊界；文件站不參與採購執行。"
+            />
             <p>
               Next.js 工作區透過驗證 session 的同源 API 代理呼叫 Core API。Core API
               由持續運行的 Node.js 服務與 durable worker 處理任務，資料保存在
@@ -391,6 +418,28 @@ export const documents: Document[] = [
             <p>
               文件站是獨立 Next.js 應用，不連接採購 API、不共用工作區
               session，也不依賴 Seller 或資料庫。
+            </p>
+            <p>
+              CDP 是 Coinbase Developer Platform。CDP Bazaar 提供服務發現；CDP
+              Facilitator 處理 x402 付款的 verify／settle。企業政策、重複請求控制及發票協調仍由
+              Mello 負責。服務認證 Registry 與鏈上的 MelloAuditRegistry 是不同元件：後者保存授權與結果摘要。
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "concurrency",
+        title: "併發與重試保護",
+        content: (
+          <>
+            <p>
+              Race condition 防護仍在：同一 requestKey 的建立請求會去重，預算額度以原子方式保留；付款使用同一
+              Payment ID 與 fingerprint 核對重試，worker claim 與狀態條件更新防止重複推進。
+              服務認證撤銷、凍結與付款放行也共用鎖定機制。
+            </p>
+            <p>
+              邊界是「同一業務請求識別碼」：不同 Agent 必須共用同一 requestKey
+              才能去重，系統不會僅憑相似文字自動判定為同一採購。凍結阻止新的付款放行，無法追回已放行的付款。
             </p>
           </>
         ),
